@@ -35,7 +35,9 @@ add {
             require('arborist').setup {
                 prefer_wasm = not vim.fn.has 'linux',
                 update_cadence = 'weekly',
+                ignore = { 'directory', 'bigfile' },
                 ensure_installed = languages,
+                fold = false,
             }
         end,
     },

@@ -19,7 +19,11 @@ vim.opt.breakindent = true
 -- fonts
 vim.opt.termguicolors = true
 
+-- floats
+vim.o.winborder = 'rounded'
+
 vim.opt.showmode = false
+
 -- cursor
 vim.o.cursorline = true
 vim.o.cursorlineopt = 'number'

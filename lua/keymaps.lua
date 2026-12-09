@@ -72,3 +72,6 @@ end, { desc = 'Open a [t]erminal [s]mall' })
 -- Toggles
 vim.keymap.set('n', '<leader>tw', function() vim.cmd 'set wrap!' end, { desc = '[T]oggle word wrap' })
 vim.keymap.set('n', '<leader>tg', function() vim.cmd 'setlocal spell!' end, { desc = '[T]oggle spell check' })
+
+-- dir mappings
+vim.keymap.set('n', '-', '<Plug>(nvim-dir-up)')

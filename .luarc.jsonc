@@ -29,8 +29,6 @@
       "$XDG_DATA_HOME/nvim/site/pack/core/opt/fzf-lua/lua",
       "$XDG_DATA_HOME/nvim/site/pack/core/opt/gitsigns.nvim/lua",
       "$XDG_DATA_HOME/nvim/site/pack/core/opt/kanagawa.nvim/lua",
-      "$XDG_DATA_HOME/nvim/site/pack/core/opt/mini.ai/lua",
-      "$XDG_DATA_HOME/nvim/site/pack/core/opt/mini.clue/lua",
       "$XDG_DATA_HOME/nvim/site/pack/core/opt/mini.hues/lua",
       "$XDG_DATA_HOME/nvim/site/pack/core/opt/mini.icons/lua",
       "$XDG_DATA_HOME/nvim/site/pack/core/opt/mini.statuscolumn/lua",

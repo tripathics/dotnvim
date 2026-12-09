@@ -3,6 +3,7 @@ local add = require('utils.pack').add
 add {
     {
         src = 'vi6jm/scry.nvim',
+        name = 'scry',
         git_host = 'codeberg',
         config = function()
             require('scry').setup {
