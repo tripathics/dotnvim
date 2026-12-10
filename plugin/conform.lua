@@ -1,3 +1,7 @@
+if vim.g.vscode then
+    return
+end
+
 local add = require('utils.pack').add
 
 vim.g.format_on_save = true -- format on save by default
@@ -45,7 +49,9 @@ local group = vim.api.nvim_create_augroup('tripathics/format_on_save', { clear =
 vim.api.nvim_create_autocmd('BufWritePre', {
     group = group,
     callback = function()
-        if not vim.g.format_on_save then return end
+        if not vim.g.format_on_save then
+            return
+        end
         conform_loader()
 
         require('conform').format {

@@ -68,6 +68,11 @@ vim.keymap.set('n', '<leader>td', function() cycle_virtual_lines() end, { desc =
 ---@param bufnr integer
 ---@return boolean
 local function onAttach(client_id, bufnr)
+    -- VS Code owns the language servers and diagnostics when embedded
+    if vim.g.vscode then
+        return false
+    end
+
     local client = assert(vim.lsp.get_client_by_id(client_id))
     if not client then
         return false
@@ -119,6 +124,11 @@ local disabled_servers = { 'vtsls' }
 vim.api.nvim_create_autocmd('VimEnter', {
     once = true,
     callback = function()
+        -- VS Code provides its own language servers, so don't spawn ours
+        if vim.g.vscode then
+            return
+        end
+
         local ok, blink = pcall(require, 'blink.cmp')
         if ok then
             vim.lsp.config('*', { capabilities = blink.get_lsp_capabilities(nil, true) })

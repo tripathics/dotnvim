@@ -1,47 +1,48 @@
 local add = require('utils.pack').add
 
 add {
-    {
-        src = 'arborist-ts/arborist.nvim',
-        config = function()
-            local languages = {
-                'angular',
-                'bash',
-                'c',
-                'cpp',
-                'gitcommit',
-                'go',
-                'graphql',
-                'html',
-                'hyprlang',
-                'java',
-                'javascript',
-                'json',
-                'json5',
-                'lua',
-                'markdown',
-                'markdown_inline',
-                'python',
-                'query',
-                'regex',
-                'scss',
-                'toml',
-                'tsx',
-                'typescript',
-                'vim',
-                'vimdoc',
-                'yaml',
-            }
-            require('arborist').setup {
-                prefer_wasm = not vim.fn.has 'linux',
-                update_cadence = 'weekly',
-                ignore = { 'directory', 'bigfile' },
-                ensure_installed = languages,
-                fold = false,
-            }
-        end,
-    },
-    {
+    src = 'arborist-ts/arborist.nvim',
+    config = function()
+        local languages = {
+            'angular',
+            'bash',
+            'c',
+            'cpp',
+            'gitcommit',
+            'go',
+            'graphql',
+            'html',
+            'hyprlang',
+            'java',
+            'javascript',
+            'json',
+            'json5',
+            'lua',
+            'markdown',
+            'markdown_inline',
+            'python',
+            'query',
+            'regex',
+            'scss',
+            'toml',
+            'tsx',
+            'typescript',
+            'vim',
+            'vimdoc',
+            'yaml',
+        }
+        require('arborist').setup {
+            prefer_wasm = not vim.fn.has 'linux',
+            update_cadence = 'weekly',
+            ignore = { 'directory', 'bigfile' },
+            ensure_installed = languages,
+            fold = false,
+        }
+    end,
+}
+
+if not vim.g.vscode then
+    add {
         src = 'nvim-treesitter/nvim-treesitter-context',
         config = function()
             local ts_context = require 'treesitter-context'
@@ -72,5 +73,5 @@ add {
                 desc = 'Toggle treesitter context',
             },
         },
-    },
-}
+    }
+end

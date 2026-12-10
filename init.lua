@@ -7,7 +7,11 @@ require 'autocmds'
 require 'cmds'
 require 'lsp'
 
-require('vim._core.ui2').enable {}
+if vim.g.vscode then
+    require('utils.vscode').setup()
+else
+    require('vim._core.ui2').enable {}
+end
 
 vim.api.nvim_create_autocmd('VimEnter', {
     callback = function()

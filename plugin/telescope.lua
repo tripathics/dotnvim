@@ -1,3 +1,7 @@
+if vim.g.vscode then
+    return
+end
+
 local isLinux = vim.fn.has 'linux' == 1
 local picker_util = require 'utils.picker'
 local add = require('utils.pack').add
@@ -6,7 +10,9 @@ local loader = add {
     src = 'nvim-telescope/telescope.nvim',
     keys = isLinux and {} or picker_util.keymaps,
     config = function()
-        if isLinux then return end
+        if isLinux then
+            return
+        end
 
         add { { src = 'nvim-lua/plenary.nvim' } }
 

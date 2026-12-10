@@ -1,3 +1,7 @@
+if vim.g.vscode then
+    return
+end
+
 local isLinux = vim.fn.has 'linux' == 1
 local add = require('utils.pack').add
 local picker_util = require 'utils.picker'
@@ -6,7 +10,9 @@ local loader = add {
     src = 'ibhagwan/fzf-lua',
     keys = isLinux and picker_util.keymaps or {},
     config = function()
-        if not isLinux then return end
+        if not isLinux then
+            return
+        end
 
         local vertical_picker_layout = {
             winopts = {
@@ -55,4 +61,6 @@ local loader = add {
     end,
 }
 
-if isLinux then picker_util.register_ui_select(loader, function() pcall(require('fzf-lua').register_ui_select) end) end
+if isLinux then
+    picker_util.register_ui_select(loader, function() pcall(require('fzf-lua').register_ui_select) end)
+end

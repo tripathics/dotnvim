@@ -27,6 +27,11 @@ local treesitterStartGroup = vim.api.nvim_create_augroup('tripathics/treesitter_
 vim.api.nvim_create_autocmd('FileType', {
     group = treesitterStartGroup,
     callback = function(args)
+        -- VS Code does its own syntax highlighting
+        if vim.g.vscode then
+            return
+        end
+
         local bufnr = args.buf
         -- again copied from maria
         if vim.bo[bufnr].filetype ~= 'bigfile' then

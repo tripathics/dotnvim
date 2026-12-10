@@ -1,3 +1,7 @@
+if vim.g.vscode then
+    return
+end
+
 local add = require('utils.pack').add
 
 local gitsigns_loader = add {

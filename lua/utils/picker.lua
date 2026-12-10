@@ -26,6 +26,9 @@ local picker_defs = {
 -- use in lazy spec keys
 M.keymaps = vim.tbl_values(vim.tbl_map(function(def) return { def.keys, desc = def.desc } end, picker_defs))
 
+-- Shared by the VS Code compatibility layer so key/desc definitions stay in one place
+M.defs = picker_defs
+
 ---@alias PickerAction fun(opts?: table)|nil
 
 ---@class PickerActions
