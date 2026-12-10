@@ -116,10 +116,13 @@ end
 
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('tripathics/lsp-group', { clear = true }),
-    callback = function(ev) onAttach(ev.data.client_id, ev.buf) end,
+    callback = function(ev)
+        if vim.bo[ev.buf].filetype == 'bigfile' then
+            return
+        end
+        onAttach(ev.data.client_id, ev.buf)
+    end,
 })
-
-local disabled_servers = { 'vtsls' }
 
 vim.api.nvim_create_autocmd('VimEnter', {
     once = true,
@@ -133,10 +136,6 @@ vim.api.nvim_create_autocmd('VimEnter', {
         if ok then
             vim.lsp.config('*', { capabilities = blink.get_lsp_capabilities(nil, true) })
         end
-        local servers = vim.iter(vim.api.nvim_get_runtime_file('lsp/*.lua', true))
-            :map(function(file) return vim.fn.fnamemodify(file, ':t:r') end)
-            :filter(function(server_name) return not vim.tbl_contains(disabled_servers, server_name) end)
-            :totable()
-        vim.lsp.enable(servers)
+        vim.lsp.enable 'lua_ls'
     end,
 })
