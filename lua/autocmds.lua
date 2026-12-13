@@ -42,7 +42,7 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- some highlight overrides
 vim.api.nvim_create_augroup('tripathics/hl-overrides', { clear = true })
-vim.api.nvim_create_autocmd('ColorScheme', {
+vim.api.nvim_create_autocmd({ 'VimEnter', 'ColorScheme' }, {
     callback = function()
         local comment_hl = vim.api.nvim_get_hl(0, { name = 'Comment' })
         vim.api.nvim_set_hl(0, 'TreesitterContextBottom', {

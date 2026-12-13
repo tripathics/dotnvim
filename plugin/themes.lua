@@ -38,6 +38,6 @@ add({
     {
         src = 'nvim-mini/mini.hues',
         events = { 'ColorSchemePre' },
-        pattern = { 'miniautumn', 'minispring', 'minisummer', 'miniwinter' },
+        pattern = { 'miniautumn', 'minispring', 'minisummer', 'miniwinter', 'minischeme' },
     },
 }, true)
