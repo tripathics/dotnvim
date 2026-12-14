@@ -10,11 +10,11 @@
       "version": "1.0.0 - 2.0.0"
     },
     "codecompanion.nvim": {
-      "rev": "aa3b23e01fd192f7fa61edb4e84003102645095f",
+      "rev": "bebdb352dff7d0f220c15fde45d02d51ecdf7f47",
       "src": "https://github.com/olimorris/codecompanion.nvim.git"
     },
     "conform.nvim": {
-      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim.git"
     },
     "everforest-nvim": {
@@ -26,11 +26,11 @@
       "src": "https://github.com/j-hui/fidget.nvim.git"
     },
     "fzf-lua": {
-      "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
+      "rev": "95fc5ce26f6be47d54817574589f91c3306dbbe2",
       "src": "https://github.com/ibhagwan/fzf-lua.git"
     },
     "gitsigns.nvim": {
-      "rev": "c932f605baf74156ecfd2f6de4e498cdb815e310",
+      "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
       "src": "https://github.com/lewis6991/gitsigns.nvim.git"
     },
     "kanagawa.nvim": {
@@ -74,7 +74,7 @@
       "src": "https://github.com/rose-pine/neovim.git"
     },
     "scry": {
-      "rev": "25f18f432abe06d691e9d0c88ff32ea297de6a65",
+      "rev": "b643f304751cad6ed9550ddb1b0100e0452b1e6e",
       "src": "https://codeberg.org/vi6jm/scry.nvim.git"
     },
     "telescope.nvim": {

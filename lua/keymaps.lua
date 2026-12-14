@@ -39,9 +39,6 @@ vim.keymap.set({ 'x', 'o' }, '-', 'in', { remap = true, desc = 'Treesitter: Shri
 
 -- [[ MISC ]]
 
--- restart nvim
-vim.keymap.set('n', '<leader>R', '<cmd>restart<cr>', { desc = 'Restart Neovim' })
-
 -- open package manager
 vim.keymap.set('n', '<leader>P', ':packupdate ', { desc = 'Update or see plugins' })
 
